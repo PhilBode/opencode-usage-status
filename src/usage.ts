@@ -51,14 +51,14 @@ export function formatReset(at: number | undefined, now = Date.now()): string {
   if (!at || !Number.isFinite(at) || at <= now) return "";
 
   const date = new Date(at);
-  const isToday = date.toDateString() === new Date(now).toDateString();
-
-  if (isToday) {
-    return date
-      .toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })
-      .replaceAll(NARROW_NO_BREAK_SPACE, " ");
-  }
-  return date.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  const day = date.toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+  });
+  const time = date
+    .toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })
+    .replaceAll(NARROW_NO_BREAK_SPACE, " ");
+  return `${day}, ${time}`;
 }
 
 function formatCost(value: number): string {

@@ -10,7 +10,7 @@ Usage: 5h 26% · Week 17% · Month 8% · Session $3.10
 
 - **Allowance**: shows the 5-hour, weekly and monthly usage windows in that order. Each window reads `Name xx%`; with token totals enabled, the month's tokens appear in parentheses after the percentage (`Month 8% (18.1M)`). Percentages use the warning color from 70% and the error color from 90%; capped windows read `100%`.
 - **Session**: shows the open session's cost and, optionally, its token total. Sessions with zero cost, such as free and Go sessions, show nothing unless token totals are enabled.
-- **Sidebar**: adds a `Usage` block under `Context` with one figure per line in the same order and format as the footer. Each allowance line includes its reset time from the same `resetsAt` data as `/usage`: `resets 3:30 PM` when it resets today, `resets Dec 25` otherwise. The `Usage:` prefix is omitted because the heading already names the block.
+- **Sidebar**: adds a `Usage` block under `Context` with one figure per line in the same order and format as the footer. Each allowance line includes its reset date and time from the same `resetsAt` data as `/usage`, for example `resets Dec 25, 3:30 PM`. The `Usage:` prefix is omitted because the heading already names the block.
 - **Live updates**: refreshes on session events, every minute, and immediately after a window resets.
 
 ## Settings
@@ -22,7 +22,7 @@ Use `←` / `→` to toggle the highlighted option in place; `Enter` toggles and
 - **5-hour allowance**: show the 5h percentage
 - **Weekly allowance**: show the Week percentage
 - **Monthly allowance**: show the Month percentage
-- **Reset times**: show reset times in the sidebar
+- **Reset times**: show the reset date and time in the sidebar
 - **Token totals**: show the month's tokens after `Month` and the session's tokens after `Session`
 
 ## Install

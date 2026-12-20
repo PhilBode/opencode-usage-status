@@ -42,7 +42,7 @@ const SETTINGS_ITEMS: ReadonlyArray<{
   {
     key: "resets",
     label: "Reset times",
-    description: "Show reset times in sidebar",
+    description: "Show reset date and time in sidebar",
   },
   { key: "tokens", label: "Token totals", description: "Show token totals" },
 ];
