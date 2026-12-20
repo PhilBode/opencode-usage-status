@@ -28,8 +28,10 @@ Use `←` / `→` to toggle the highlighted option in place (for **Show types** 
 
 ## Install
 
-Clone the repository and register its directory in `~/.config/opencode/cli.json`:
+Via CLI:
+```opencode plugin add https://github.com/PhilBode/opencode-usage-status.git```
 
+Alternatively clone the repository and register its directory in `~/.config/opencode/cli.json`:
 ```json
 {
   "plugins": ["/absolute/path/to/opencode-usage-status"]
