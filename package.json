@@ -1,0 +1,26 @@
+{
+  "name": "opencode-usage-status",
+  "version": "0.1.0",
+  "private": true,
+  "description": "OpenCode TUI plugin that shows Go usage limits and session usage in the footer and sidebar.",
+  "type": "module",
+  "exports": {
+    "./tui": "./src/tui.tsx"
+  },
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@opencode/plugin": "2.6.6"
+  },
+  "devDependencies": {
+    "@opencode/theme": "^2.6.6",
+    "@opentui/core": "^0.9.18",
+    "@opentui/solid": "^0.9.18",
+    "solid-js": "^1.9.17",
+    "typescript": "^5.9.3"
+  }
+}
