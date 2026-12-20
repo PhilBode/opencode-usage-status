@@ -6,15 +6,19 @@ import {
   METER_LABEL,
   METER_NAMES,
   createUsage,
+  cycleShowType,
   formatReset,
   formatTokens,
   initialUsageState,
   meterTone,
   meterValue,
   sessionText,
+  showsIn,
   totalTokens,
   type MeterName,
   type SettingKey,
+  type ShowType,
+  type ToggleKey,
 } from "./usage.ts";
 
 type UsageLineProps = { prefix?: boolean; sessionID?: string };
@@ -24,6 +28,11 @@ const SETTINGS_ITEMS: ReadonlyArray<{
   label: string;
   description: string;
 }> = [
+  {
+    key: "showTypes",
+    label: "Show types",
+    description: "Choose where usage is shown",
+  },
   {
     key: "rolling",
     label: "5-hour allowance",
@@ -72,7 +81,11 @@ export default Plugin.define({
       update,
     });
 
-    const isOn = (key: SettingKey) => settings[key] ?? DEFAULT_SETTINGS[key];
+    const isOn = (key: ToggleKey) => settings[key] ?? DEFAULT_SETTINGS[key];
+    const showType = (): ShowType =>
+      settings.showTypes ?? DEFAULT_SETTINGS.showTypes;
+    const showsInPlace = (place: "sidebar" | "footer") =>
+      showsIn(showType(), place);
     const meter = (name: MeterName) => state.limits?.go?.[name];
     const visibleMeters = () =>
       METER_NAMES.filter((name) => isOn(name) && !!meter(name));
@@ -139,7 +152,7 @@ export default Plugin.define({
     };
 
     const UsageLine = (props: UsageLineProps) => (
-      <Show when={hasUsage(props.sessionID)}>
+      <Show when={showsInPlace("footer") && hasUsage(props.sessionID)}>
         <box flexShrink={0}>
           <text>{footerParts(props)}</text>
         </box>
@@ -147,7 +160,7 @@ export default Plugin.define({
     );
 
     const UsageSidebar = (props: { sessionID?: string }) => (
-      <Show when={hasUsage(props.sessionID)}>
+      <Show when={showsInPlace("sidebar") && hasUsage(props.sessionID)}>
         <box>
           <text>
             <b>Usage</b>
@@ -162,18 +175,32 @@ export default Plugin.define({
       </Show>
     );
 
-    async function toggle(key: SettingKey) {
-      const next = !isOn(key);
+    async function changeSetting(key: SettingKey, step: 1 | -1 = 1) {
       await updateSettings((draft) => {
-        draft[key] = next;
+        if (key === "showTypes") {
+          draft.showTypes = cycleShowType(
+            draft.showTypes ?? DEFAULT_SETTINGS.showTypes,
+            step,
+          );
+          return;
+        }
+        draft[key] = !(draft[key] ?? DEFAULT_SETTINGS[key]);
       });
     }
 
-    const toggleActions = (["left", "right"] as const).map((bind) => ({
+    const settingValue = (key: SettingKey): string =>
+      key === "showTypes" ? showType() : isOn(key) ? "on" : "off";
+
+    const changeActions = (
+      [
+        ["left", -1],
+        ["right", 1],
+      ] as const
+    ).map(([bind, step]) => ({
       bind,
-      title: "toggle",
+      title: "change",
       selection: "required" as const,
-      onTrigger: (key: SettingKey) => void toggle(key),
+      onTrigger: (key: SettingKey) => void changeSetting(key, step),
     }));
 
     const settingsOptions = () =>
@@ -181,7 +208,7 @@ export default Plugin.define({
         title: item.label,
         value: item.key,
         description: item.description,
-        footer: isOn(item.key) ? "on" : "off",
+        footer: settingValue(item.key),
       }));
 
     async function openSettings() {
@@ -191,10 +218,10 @@ export default Plugin.define({
           get options() {
             return settingsOptions();
           },
-          actions: toggleActions,
+          actions: changeActions,
         });
         if (!picked) return;
-        await toggle(picked);
+        await changeSetting(picked);
       }
     }
 

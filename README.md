@@ -17,8 +17,9 @@ Usage: 5h 26% · Week 17% · Month 8% · Session $3.10
 
 Run `/usage-settings` or open the command palette (`Ctrl+P`) and choose **Usage status: settings**.
 
-Use `←` / `→` to toggle the highlighted option in place; `Enter` toggles and reopens the list; `Esc` closes the dialog. Each row shows `on` or `off` on the right.
+Use `←` / `→` to toggle the highlighted option in place (for **Show types** they cycle backward and forward through the choices); `Enter` toggles and reopens the list; `Esc` closes the dialog. Each row shows `on` or `off` on the right.
 
+- **Show types**: choose where usage is shown: `off`, `sidebar`, `footer` or `both` (default)
 - **5-hour allowance**: show the 5h percentage
 - **Weekly allowance**: show the Week percentage
 - **Monthly allowance**: show the Month percentage

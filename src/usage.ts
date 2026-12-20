@@ -16,7 +16,21 @@ export type MeterName = keyof typeof METER_LABEL;
 
 export const METER_NAMES = Object.keys(METER_LABEL) as MeterName[];
 
-export const DEFAULT_SETTINGS = {
+export const SHOW_TYPES = ["off", "sidebar", "footer", "both"] as const;
+
+export type ShowType = (typeof SHOW_TYPES)[number];
+
+export interface Settings {
+  showTypes: ShowType;
+  rolling: boolean;
+  weekly: boolean;
+  monthly: boolean;
+  resets: boolean;
+  tokens: boolean;
+}
+
+export const DEFAULT_SETTINGS: Settings = {
+  showTypes: "both",
   rolling: true,
   weekly: true,
   monthly: true,
@@ -24,7 +38,22 @@ export const DEFAULT_SETTINGS = {
   tokens: false,
 };
 
-export type SettingKey = keyof typeof DEFAULT_SETTINGS;
+export type SettingKey = keyof Settings;
+
+export type ToggleKey = Exclude<SettingKey, "showTypes">;
+
+export function cycleShowType(current: ShowType, step: 1 | -1 = 1): ShowType {
+  const index = SHOW_TYPES.indexOf(current);
+  const next = (index + step + SHOW_TYPES.length) % SHOW_TYPES.length;
+  return SHOW_TYPES[next];
+}
+
+export function showsIn(
+  showType: ShowType,
+  place: "sidebar" | "footer",
+): boolean {
+  return showType === "both" || showType === place;
+}
 
 const WARNING_PERCENT = 70;
 const DANGER_PERCENT = 90;
